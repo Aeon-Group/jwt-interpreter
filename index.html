@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JWT Interpreter — Decode & Understand Your Tokens</title>
+  <meta name="description" content="A free, open-source JWT decoder that runs entirely in your browser. Paste a token, instantly see header, payload, signature, and human-readable claim explanations. Your tokens never leave your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Synthwave Background -->
+  <div class="bg-synthwave" aria-hidden="true">
+    <div class="bg-sun"></div>
+    <div class="bg-glow-left"></div>
+    <div class="bg-glow-right"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <main class="app">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header__title">JWT Interpreter 🔑</h1>
+      <p class="header__subtitle">Paste a token. <span>See everything.</span></p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section" id="input-section">
+      <div class="input-card">
+        <div class="input-label">
+          <span class="input-label__text">Paste your JWT</span>
+          <div class="input-label__actions">
+            <button class="btn-ghost" id="btn-example" type="button">Try an example</button>
+            <button class="btn-ghost btn-ghost--cyan" id="btn-clear" type="button">Clear</button>
+          </div>
+        </div>
+        <textarea
+          class="jwt-input"
+          id="jwt-input"
+          placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+        <div class="token-preview" id="token-preview"></div>
+      </div>
+    </section>
+
+    <!-- Error Section -->
+    <section class="error-section" id="error-section">
+      <div class="error-card">
+        <span class="error-card__icon">💥</span>
+        <div class="error-card__messages" id="error-messages"></div>
+      </div>
+    </section>
+
+    <!-- Status Badge -->
+    <div class="status-bar" id="status-bar">
+      <div class="status-badge" id="status-badge"></div>
+    </div>
+
+    <!-- Decoded Panels -->
+    <section class="panels" id="panels">
+      <!-- Header Panel -->
+      <div class="panel panel--header">
+        <div class="panel__header">
+          <span class="panel__title">Header</span>
+          <button class="panel__copy-btn" data-copy="header-json" type="button">Copy</button>
+        </div>
+        <div class="panel__body">
+          <pre class="panel__json" id="header-json"></pre>
+          <div class="panel__algo-info" id="algo-info"></div>
+        </div>
+      </div>
+
+      <!-- Signature Panel -->
+      <div class="panel panel--signature">
+        <div class="panel__header">
+          <span class="panel__title">Signature</span>
+          <button class="panel__copy-btn" data-copy="signature-raw" type="button">Copy</button>
+        </div>
+        <div class="panel__body">
+          <div class="panel__signature-raw" id="signature-raw"></div>
+        </div>
+      </div>
+
+      <!-- Payload Panel (full width) -->
+      <div class="panel panel--payload">
+        <div class="panel__header">
+          <span class="panel__title">Payload</span>
+          <button class="panel__copy-btn" data-copy="payload-json" type="button">Copy</button>
+        </div>
+        <div class="panel__body">
+          <pre class="panel__json" id="payload-json"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Claims Table -->
+    <section class="claims-section" id="claims-section">
+      <div class="claims-card">
+        <div class="claims-header">
+          <span class="claims-header__title">🧬 Claim Explorer</span>
+          <span class="claims-header__count" id="claims-count"></span>
+        </div>
+        <table class="claims-table">
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>Value</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody id="claims-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer__text">
+        Built for <a class="footer__link" href="https://www.tinytooltown.com" target="_blank" rel="noopener">Tiny Tool Town 🏘️</a>
+      </p>
+      <p class="footer__privacy">🔒 Your tokens never leave your browser</p>
+    </footer>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Copied!</div>
+
+  <script src="js/jwt-decoder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
